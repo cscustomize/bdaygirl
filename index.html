@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: radial-gradient(circle at top, #54253f, #1c1020 65%, #100b16);
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 8vw, 55px);
+    font-weight: 400;
+    color: #ffe3e9;
+    text-shadow: 0 0 20px #ff9dbb;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #f8cbd8;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+button {
+    border: 1px solid rgba(255,255,255,0.5);
+    background: linear-gradient(135deg, #e99ab5, #a94d78);
+    color: white;
+    padding: 14px 27px;
+    border-radius: 35px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(255,130,175,0.35);
+    transition: 0.3s;
+    margin-top: 22px;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #f7a4c3;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff1d6;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+/* GIFT BOX */
+
+.gift {
+    width: 150px;
+    height: 125px;
+    position: relative;
+    margin: 45px 0 25px;
+    cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.gift-body {
+    width: 150px;
+    height: 95px;
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(135deg, #e7a0b8, #a94c75);
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 0 15px 35px #0008;
+}
+
+.gift-body::before {
+    content: "";
+    position: absolute;
+    left: 62px;
+    width: 25px;
+    height: 100%;
+    background: #ffe2a6;
+}
+
+.gift-lid {
+    width: 170px;
+    height: 30px;
+    position: absolute;
+    top: 5px;
+    left: -10px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #f8c2d2, #b75a80);
+    z-index: 2;
+    transition: 1s;
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    left: 72px;
+    width: 25px;
+    height: 30px;
+    background: #ffe2a6;
+}
+
+.bow {
+    position: absolute;
+    top: -27px;
+    left: 61px;
+    width: 30px;
+    height: 28px;
+    border: 7px solid #ffe2a6;
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(-35deg);
+}
+
+.gift.open .gift-lid {
+    transform: translateY(-90px) rotate(-20deg);
+    opacity: 0;
+}
+
+/* PHOTO */
+
+.photo-frame {
+    width: min(270px, 78vw);
+    height: 340px;
+    padding: 10px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #fff0d6, #df9bb5, #fff1df);
+    box-shadow: 0 0 35px rgba(255,182,205,0.45);
+    margin: 20px auto;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 20px #eaa0bd; }
+    to { box-shadow: 0 0 45px #ffd3e3; }
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 17px;
+}
+
+.photo-caption {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #ffdce8;
+    margin-top: 8px;
+}
+
+/* LETTER */
+
+.letter-wrap {
+    width: min(480px, 94vw);
+    perspective: 1000px;
+    margin: 15px auto;
+}
+
+.letter {
+    background: #fff0df;
+    color: #65364a;
+    padding: 28px 23px;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px #0008;
+    text-align: left;
+    position: relative;
+    border: 5px double #d99b9f;
+    animation: unfold 1.5s ease;
+}
+
+@keyframes unfold {
+    from { transform: rotateX(-75deg); opacity: 0; }
+    to { transform: rotateX(0); opacity: 1; }
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 27px;
+    color: #a34e70;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 13px;
+}
+
+.letter .sign {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #a34e70;
+    margin-top: 22px;
+}
+
+.letter-heart {
+    text-align: center;
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+/* FINAL */
+
+.final-heart {
+    font-size: 65px;
+    animation: heartbeat 1.3s infinite;
+    margin: 25px;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.final-message {
+    font-family: 'Playfair Display', serif;
+    color: #ffe2e9;
+    font-size: 25px;
+    line-height: 1.7;
+    max-width: 450px;
+}
+
+.hidden-message {
+    display: none;
+    font-family: 'Playfair Display', serif;
+    color: #ffd8e5;
+    font-size: 22px;
+    line-height: 1.8;
+    margin-top: 25px;
+    animation: fadeIn 1.2s ease;
+}
+
+.hidden-message.show {
+    display: block;
+}
+
+/* FLOATING HEARTS */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: rise 4s linear forwards;
+    z-index: 10;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 400px) {
+    .letter { padding: 22px 16px; }
+    .letter p { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="screen1">
+
+    <h1>Happy Birthday<br>My Love ❤️</h1>
+
+    <p class="subtitle">A little surprise, made with lots of love...</p>
+
+    <div class="gift" id="gift">
+        <div class="gift-lid">
+            <div class="bow"></div>
+        </div>
+        <div class="gift-body"></div>
+    </div>
+
+    <p style="color:#f7cbd9;font-size:13px;">
+        Something special is waiting for you...
+    </p>
+
+    <button onclick="openGift()">TAP TO OPEN YOUR GIFT ♡</button>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="screen2">
+
+    <h1>A Little Piece Of Happiness ❤️</h1>
+
+    <div class="photo-frame">
+        <img src="images.jfif" alt="Birthday Girl">
+    </div>
+
+    <div class="photo-caption">You are so special ✨</div>
+
+    <p class="subtitle" style="margin-top:15px;">
+        This little surprise is only for you...
+    </p>
+
+    <button onclick="openLetter()">TAP TO OPEN YOUR SURPRISE ♡</button>
+
+</section>
+
+
+<!-- SCREEN 3 : LETTER -->
+
+<section class="screen" id="screen3">
+
+    <h1 style="font-size:36px;">A Letter For You 💌</h1>
+
+    <p class="subtitle">Some little words from my heart...</p>
+
+    <div class="letter-wrap">
+
+        <div class="letter">
+
+            <h2>My Dear Birthday Girl ❤️</h2>
+
+            <p>
+                నీ చిన్నప్పటి నుంచి ఇప్పటివరకు నీ జీవితంలో
+                ఎన్నో చిన్న చిన్న జ్ఞాపకాలు, ఎన్నో అందమైన
+                క్షణాలు ఉండి ఉంటాయి. నీ ప్రతి అడుగు
+                సంతోషంతో నిండిపోవాలని కోరుకుంటున్నాను.
+            </p>
+
+            <p>
+                నీ నవ్వు ఎప్పుడూ ఇలాగే ఉండాలి.
+                నీకు నచ్చిన కలలన్నీ నిజం కావాలి.
+                నీ జీవితంలో బాధలకంటే సంతోషాలే ఎక్కువగా ఉండాలి.
+            </p>
+
+            <p>
+                ఒక చిన్న కోరిక తెలుసా...
+                ఇలాగే ఎప్పటికైనా నిన్ను కలిసి,
+                నీతో కలిసి నీ Birthday జరుపుకోవాలి.
+                నీ Birthday ని నీ జీవితంలోనే
+                ఒక గొప్ప జ్ఞాపకంగా మార్చాలని ఉంది.
+            </p>
+
+            <p>
+                ఆ రోజు నువ్వు ఎంత సంతోషంగా నవ్వుతావో
+                చూడాలని ఉంది. నీకు ఇష్టమైన ప్రతి చిన్న
+                విషయాన్ని ప్రత్యేకంగా చేయాలని ఉంది.
+                ఎందుకంటే నువ్వు అంత ప్రత్యేకమైన వ్యక్తివి.
+            </p>
+
+            <p>
+                ఈరోజు నీకోసమే ఈ చిన్న Surprise.
+                ఇది పెద్ద Gift కాకపోవచ్చు...
+                కానీ ఇందులో ఉన్న ప్రేమ మాత్రం
+                చాలా నిజమైనది. ❤️
+            </p>
+
+            <div class="sign">
+                With Lots Of Love,<br>
+                Someone Who Wishes Your Happiness ❤️
+            </div>
+
+            <div class="letter-heart">♡</div>
+
+        </div>
+
+    </div>
+
+    <button onclick="openFinal()">ONE LAST SURPRISE ✨</button>
+
+</section>
+
+
+<!-- SCREEN 4 : FINAL -->
+
+<section class="screen" id="screen4">
+
+    <h1>One Last Thing... ❤️</h1>
+
+    <div class="final-heart">💗</div>
+
+    <p class="final-message">
+        నీ Birthday ఒక్కరోజే కావచ్చు...
+        కానీ నువ్వు సంతోషంగా ఉండాలని
+        కోరుకునే మనసులు ఎప్పుడూ ఉంటాయి.
+    </p>
+
+    <button onclick="revealMessage()">TOUCH THIS LITTLE HEART 💌</button>
+
+    <div class="hidden-message" id="hiddenMessage">
+        నువ్వు ఎప్పుడూ ఇలాగే నవ్వుతూ ఉండాలి... ❤️<br><br>
+        నీ ప్రతి Birthday ఇంతకంటే అందంగా ఉండాలి.<br><br>
+        ఒకరోజు నీ పక్కనే ఉండి,
+        నీ Birthday ని నీకంటే ఎక్కువగా
+        Celebrate చేయాలని ఉంది. 🥹<br><br>
+        Until that day...<br>
+        Keep Smiling, Birthday Girl! ❤️
+    </div>
+
+    <button onclick="restart()" style="margin-top:30px;">
+        OPEN ME AGAIN ↻
+    </button>
+
+</section>
+
+
+<script>
+
+// STARS
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    stars.appendChild(star);
+}
+
+
+// SCREEN CHANGE
+
+function showScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+}
+
+
+// FLOATING CELEBRATION
+
+function celebration() {
+    const symbols = ["❤️", "💗", "✨", "🎀", "💕", "🌸"];
+
+    for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+            const item = document.createElement("div");
+            item.className = "floating";
+            item.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = (16 + Math.random() * 22) + "px";
+            document.body.appendChild(item);
+
+            setTimeout(() => item.remove(), 4000);
+        }, i * 80);
+    }
+}
+
+
+// OPEN GIFT
+
+function openGift() {
+    document.getElementById("gift").classList.add("open");
+
+    celebration();
+
+    setTimeout(() => {
+        showScreen(2);
+    }, 1100);
+}
+
+
+// OPEN LETTER
+
+function openLetter() {
+    celebration();
+    showScreen(3);
+}
+
+
+// FINAL SURPRISE
+
+function openFinal() {
+    celebration();
+    showScreen(4);
+}
+
+
+// TOUCH HEART
+
+function revealMessage() {
+    document.getElementById("hiddenMessage").classList.add("show");
+    celebration();
+}
+
+
+// RESTART
+
+function restart() {
+    document.getElementById("gift").classList.remove("open");
+    document.getElementById("hiddenMessage").classList.remove("show");
+    showScreen(1);
+}
+
+</script>
+
+</body>
+</html>
